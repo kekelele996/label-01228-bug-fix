@@ -1,0 +1,221 @@
+[gd_scene load_steps=12 format=3 uid="uid://game_scene"]
+
+[ext_resource type="Script" path="res://scripts/entities/snake.gd" id="1_snake"]
+[ext_resource type="Script" path="res://scripts/entities/base.gd" id="2_base"]
+[ext_resource type="Script" path="res://scripts/systems/spawn_manager.gd" id="3_spawn"]
+[ext_resource type="Script" path="res://scripts/systems/wave_manager.gd" id="4_wave"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="5_hud"]
+[ext_resource type="Script" path="res://scripts/ui/game_over.gd" id="6_gameover"]
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="7_pause"]
+[ext_resource type="PackedScene" uid="uid://snake_head" path="res://scenes/entities/snake_head.tscn" id="8_head"]
+[ext_resource type="PackedScene" uid="uid://snake_body" path="res://scenes/entities/snake_body.tscn" id="9_body"]
+[ext_resource type="PackedScene" uid="uid://pickup" path="res://scenes/entities/pickup.tscn" id="10_pickup"]
+[ext_resource type="PackedScene" uid="uid://enemy" path="res://scenes/entities/enemy.tscn" id="11_enemy"]
+
+[node name="Game" type="Node2D"]
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -10
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.176471, 0.203922, 0.211765, 1)
+
+[node name="GridLines" type="Node2D" parent="."]
+z_index = -5
+
+[node name="Base" type="Node2D" parent="."]
+position = Vector2(640, 360)
+script = ExtResource("2_base")
+
+[node name="Snake" type="Node2D" parent="."]
+script = ExtResource("1_snake")
+snake_head_scene = ExtResource("8_head")
+snake_body_scene = ExtResource("9_body")
+
+[node name="Towers" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="SpawnManager" type="Node" parent="."]
+script = ExtResource("3_spawn")
+pickup_scene = ExtResource("10_pickup")
+enemy_scene = ExtResource("11_enemy")
+
+[node name="WaveManager" type="Node" parent="."]
+script = ExtResource("4_wave")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("5_hud")
+
+[node name="TopBar" type="HBoxContainer" parent="HUD"]
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 1260.0
+offset_bottom = 50.0
+theme_override_constants/separation = 40
+
+[node name="ScoreLabel" type="Label" parent="HUD/TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "得分: 0"
+
+[node name="WaveLabel" type="Label" parent="HUD/TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "波次: 1"
+
+[node name="HPBar" type="ProgressBar" parent="HUD/TopBar"]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="HPLabel" type="Label" parent="HUD/TopBar/HPBar"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 10.0
+text = "基地"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -150.0
+offset_top = 60.0
+offset_right = 150.0
+offset_bottom = 100.0
+
+[node name="CountdownLabel" type="Label" parent="HUD/CenterContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "准备!"
+horizontal_alignment = 1
+
+[node name="BottomBar" type="HBoxContainer" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -50.0
+offset_right = 100.0
+offset_bottom = -10.0
+
+[node name="BodyCountLabel" type="Label" parent="HUD/BottomBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "身体节数: 0"
+
+[node name="GameOverUI" type="CanvasLayer" parent="."]
+script = ExtResource("6_gameover")
+
+[node name="Panel" type="Panel" parent="GameOverUI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -120.0
+offset_right = 150.0
+offset_bottom = 120.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverUI/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+theme_override_constants/separation = 15
+
+[node name="TitleLabel" type="Label" parent="GameOverUI/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "游戏结束"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="GameOverUI/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "最终得分: 0"
+horizontal_alignment = 1
+
+[node name="WaveLabel" type="Label" parent="GameOverUI/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "到达波次: 1"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="GameOverUI/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "重新开始"
+
+[node name="QuitButton" type="Button" parent="GameOverUI/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "返回主菜单"
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+script = ExtResource("7_pause")
+
+[node name="Panel" type="Panel" parent="PauseMenu"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -100.0
+offset_right = 120.0
+offset_bottom = 100.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+theme_override_constants/separation = 15
+
+[node name="TitleLabel" type="Label" parent="PauseMenu/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "暂停"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "继续"
+
+[node name="RestartButton" type="Button" parent="PauseMenu/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "重新开始"
+
+[node name="QuitButton" type="Button" parent="PauseMenu/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "返回主菜单"

@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://snake_head"]
+
+[ext_resource type="Script" path="res://scripts/entities/snake_head.gd" id="1_script"]
+
+[node name="SnakeHead" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 4
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="PickupArea" type="Area2D" parent="."]
+collision_layer = 1
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea"]
